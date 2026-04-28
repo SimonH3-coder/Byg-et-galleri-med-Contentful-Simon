@@ -8,13 +8,15 @@ function App() {
 
   const [data, setData] = useState(null)
 
-  const client = createClient({
+
+
+  useEffect (() => {
+
+    const client = createClient({
     space: import.meta.env.VITE_CONTENTFUL_SPACE_ID,
     environment: import.meta.env.VITE_CONTENTFUL_ENVIRONMENT,
     accessToken: import.meta.env.VITE_CONTENTFUL_ACCESS_TOKEN,
   })
-
-  useEffect (() => {
     client
       .getEntries({content_type: 'blogpost'})
       .then((response) => {
